@@ -218,6 +218,25 @@ textarea{min-height:96px;resize:vertical}
 @media (max-width:700px){.guia-dest{grid-template-columns:1fr}.guia-dest .precio{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding:16px 0 0}}
 @media (prefers-reduced-motion:reduce){.guia-dest{transition:none}}
 
+/* Animación de carga (avanza con el scroll) */
+.carga-band{background:linear-gradient(180deg,var(--asfalto) 0%,var(--asfalto-2) 100%);color:#fff;padding:0;height:300vh;border-top:1px solid rgba(255,255,255,.08)}
+.carga-band .kicker{color:var(--linea)}
+.carga-stage{position:sticky;top:78px;height:calc(100vh - 78px);overflow:hidden}
+/* Título arriba, pasos abajo y el dibujo ocupa el hueco que quede: así todo cabe en pantallas bajas */
+.carga-stage .wrap{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(12px,3vh,40px);padding-bottom:clamp(12px,3vh,40px)}
+.carga-stage h2{font-size:clamp(1.6rem,min(4vw,6vh),2.8rem)}
+.carga-svg{display:block;width:100%;flex:0 1 auto;min-height:110px;max-height:560px;margin:clamp(8px,2vh,18px) 0}
+.carga-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.carga-pasos li{position:relative;padding:10px 12px 12px;border-radius:6px;background:var(--asfalto-2);color:#8a8a92;font-weight:600;font-size:.95rem;line-height:1.25;border-top:4px solid #34343a;transition:color .25s ease,border-color .25s ease}
+.carga-pasos li b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1;margin-bottom:4px}
+.carga-pasos li.activo{color:#fff;border-top-color:var(--rojo)}
+.carga-pasos li.hecho{color:#c8c8cc;border-top-color:var(--linea)}
+@media (max-width:760px){.carga-band{height:260vh}.carga-svg{margin-left:-12px;margin-right:-12px;width:calc(100% + 24px)}.carga-pasos{grid-template-columns:1fr 1fr}.carga-pasos li{font-size:.88rem}}
+/* Pantallas bajas: pasos más compactos */
+@media (max-height:640px){.carga-pasos{grid-template-columns:repeat(4,1fr);gap:6px}.carga-pasos li{padding:6px 8px 8px;font-size:.8rem}.carga-pasos li b{font-size:1.05rem;margin-bottom:2px}.carga-stage .kicker{margin-bottom:4px}}
+@media (max-height:640px) and (max-width:760px){.carga-pasos{grid-template-columns:1fr 1fr}.carga-pasos li{font-size:.78rem;padding:5px 8px 6px}.carga-pasos li b{display:inline;font-size:.95rem;margin-right:6px}}
+@media (prefers-reduced-motion:reduce){.carga-band{height:auto}.carga-stage{position:static;height:auto}.carga-stage .wrap{padding-top:72px;padding-bottom:72px}}
+
 /* Opiniones de Google */
 .opiniones-band{background:#fff;border-bottom:1px solid var(--borde)}
 .opi-cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
@@ -365,6 +384,123 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <li><span class="km">KM 1</span><h3>Reserva</h3><p>Si te encaja, confirmamos el día de recogida y los datos de entrega.</p></li>
         <li><span class="km">KM 2</span><h3>Recogida y entrega</h3><p>Recogemos la moto, la llevamos bien sujeta y la entregamos en el destino.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="carga" class="carga-band" aria-label="Así cargamos tu moto">
+    <div class="carga-stage">
+      <div class="wrap">
+        <p class="kicker">Así la cargamos</p>
+        <h2>De tu puerta a nuestro camión</h2>
+        <svg class="carga-svg" viewBox="0 0 1000 430" role="img" aria-label="Animación: la moto sube a la plataforma elevadora del camión, entra en la caja, se ancla con cinchas, se cierra la puerta y el camión se pone en ruta.">
+          <defs>
+            <linearGradient id="cg-luz" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff6d5" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#fff6d5" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="cg-brillo" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+            <clipPath id="cg-caja"><rect x="430" y="98" width="400" height="232" rx="4"/></clipPath>
+            <pattern id="cg-chapa" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#b7bcc4"/><path d="M1 4 L4 1 M6 5 L9 2" stroke="#8d939c" stroke-width="1"/></pattern>
+          </defs>
+
+          <!-- Carretera -->
+          <rect x="0" y="380" width="1000" height="50" fill="#232327"/>
+          <line id="cg-raya" x1="0" y1="405" x2="1000" y2="405" stroke="#ffc20e" stroke-width="4" stroke-dasharray="40 30"/>
+          <line x1="0" y1="381" x2="1000" y2="381" stroke="#e3141b" stroke-width="3"/>
+
+          <!-- Humo del escape (queda detrás, en la carretera) -->
+          <g id="cg-humo" fill="#b4b4ba"></g>
+
+          <!-- Todo lo que se va con el camión -->
+          <g id="cg-vehiculo">
+          <g id="cg-camion">
+            <!-- Escape -->
+            <rect x="404" y="340" width="22" height="6" rx="2" fill="#5e5e66"/>
+            <!-- Chasis -->
+            <rect x="420" y="328" width="530" height="18" fill="#2a2a2e"/>
+            <!-- Interior de la caja -->
+            <rect x="430" y="98" width="400" height="232" fill="#141417"/>
+            <rect x="436" y="226" width="388" height="92" fill="#5d5a3e" opacity=".6"/>
+            <rect x="436" y="222" width="388" height="6" fill="#8d939c"/>
+            <polygon id="cg-cono" points="440,114 820,114 824,318 436,318" fill="url(#cg-luz)"/>
+            <line x1="442" y1="112" x2="818" y2="112" stroke="#fff6d5" stroke-width="6" filter="url(#cg-brillo)"/>
+            <line x1="442" y1="112" x2="818" y2="112" stroke="#fffbe8" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <g stroke="#2f6fd6" stroke-width="4" stroke-linecap="round">
+              <line x1="480" y1="228" x2="480" y2="262"/><line x1="540" y1="228" x2="540" y2="262"/>
+              <line x1="740" y1="228" x2="740" y2="262"/><line x1="800" y1="228" x2="800" y2="262"/>
+            </g>
+            <g fill="#1b1b1e"><rect x="475" y="252" width="10" height="12" rx="2"/><rect x="535" y="252" width="10" height="12" rx="2"/><rect x="735" y="252" width="10" height="12" rx="2"/><rect x="795" y="252" width="10" height="12" rx="2"/></g>
+            <rect x="436" y="318" width="388" height="12" fill="#9aa0a8"/>
+            <!-- Ruedas del camión -->
+            <g class="cg-rueda-camion" data-cx="520"><circle cx="520" cy="352" r="28" fill="#0d0d0f"/><circle cx="520" cy="352" r="14" fill="#9aa0a8"/><g class="cg-radios"><line x1="520" y1="340" x2="520" y2="364" stroke="#5e5e66" stroke-width="3"/><line x1="508" y1="352" x2="532" y2="352" stroke="#5e5e66" stroke-width="3"/></g></g>
+            <g class="cg-rueda-camion" data-cx="582"><circle cx="582" cy="352" r="28" fill="#0d0d0f"/><circle cx="582" cy="352" r="14" fill="#9aa0a8"/><g class="cg-radios"><line x1="582" y1="340" x2="582" y2="364" stroke="#5e5e66" stroke-width="3"/><line x1="570" y1="352" x2="594" y2="352" stroke="#5e5e66" stroke-width="3"/></g></g>
+            <g class="cg-rueda-camion" data-cx="900"><circle cx="900" cy="352" r="28" fill="#0d0d0f"/><circle cx="900" cy="352" r="14" fill="#9aa0a8"/><g class="cg-radios"><line x1="900" y1="340" x2="900" y2="364" stroke="#5e5e66" stroke-width="3"/><line x1="888" y1="352" x2="912" y2="352" stroke="#5e5e66" stroke-width="3"/></g></g>
+          </g>
+
+          <!-- Plataforma elevadora -->
+          <line id="cg-brazo" x1="438" y1="338" x2="426" y2="381" stroke="#5e5e66" stroke-width="6" stroke-linecap="round"/>
+          <g id="cg-plataforma">
+            <rect x="240" y="378" width="190" height="7" fill="url(#cg-chapa)" stroke="#8d939c" stroke-width="1.5"/>
+            <rect x="240" y="376" width="6" height="9" fill="#e3141b"/>
+          </g>
+
+          <!-- Moto -->
+          <g id="cg-moto">
+            <line x1="0" y1="-22" x2="40" y2="-32" stroke="#2a2a2e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M26 -36 L-10 -42" stroke="#9aa0a8" stroke-width="6" stroke-linecap="round"/>
+            <rect x="30" y="-52" width="32" height="24" rx="5" fill="#3a3a40"/>
+            <path d="M-8 -58 L14 -66 L16 -57 L0 -52 Z" fill="#e3141b"/>
+            <path d="M10 -62 L44 -70 L46 -63 L14 -56 Z" fill="#111"/>
+            <path d="M40 -68 Q56 -84 74 -73 L76 -61 L44 -60 Z" fill="#b4141a"/>
+            <path d="M44 -60 L76 -64 L92 -56 L98 -46 L72 -32 L44 -34 Z" fill="#e3141b"/>
+            <path d="M58 -50 L82 -52" stroke="#ffc20e" stroke-width="3"/>
+            <path d="M86 -60 L95 -82 L100 -60 Z" fill="#1d2a36" opacity=".85"/>
+            <line x1="100" y1="-22" x2="85" y2="-74" stroke="#d4a017" stroke-width="5" stroke-linecap="round"/>
+            <line x1="84" y1="-76" x2="72" y2="-80" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="98" cy="-54" r="3.5" fill="#fff6d5"/>
+            <g class="cg-rueda-moto" data-cx="0"><circle cx="0" cy="-22" r="22" fill="#0d0d0f"/><circle cx="0" cy="-22" r="13" fill="none" stroke="#b7bcc4" stroke-width="3"/><g class="cg-radios"><line x1="0" y1="-35" x2="0" y2="-9" stroke="#b7bcc4" stroke-width="2"/><line x1="-13" y1="-22" x2="13" y2="-22" stroke="#b7bcc4" stroke-width="2"/></g><circle cx="0" cy="-22" r="4" fill="#5e5e66"/></g>
+            <g class="cg-rueda-moto" data-cx="100"><circle cx="100" cy="-22" r="22" fill="#0d0d0f"/><circle cx="100" cy="-22" r="13" fill="none" stroke="#b7bcc4" stroke-width="3"/><g class="cg-radios"><line x1="100" y1="-35" x2="100" y2="-9" stroke="#b7bcc4" stroke-width="2"/><line x1="87" y1="-22" x2="113" y2="-22" stroke="#b7bcc4" stroke-width="2"/></g><circle cx="100" cy="-22" r="4" fill="#5e5e66"/></g>
+          </g>
+
+          <!-- Cinchas -->
+          <g stroke="#2f6fd6" stroke-width="4" stroke-linecap="round" fill="none">
+            <line class="cg-cincha" x1="574" y1="237" x2="495" y2="318"/>
+            <line class="cg-cincha" x1="658" y1="222" x2="745" y2="318"/>
+          </g>
+
+          <!-- Lateral de la caja (se cierra) -->
+          <g clip-path="url(#cg-caja)">
+            <g id="cg-lateral">
+              <rect x="430" y="98" width="400" height="232" fill="#f2f2f4"/>
+              <rect x="430" y="278" width="400" height="12" fill="#e3141b"/>
+              <rect x="430" y="292" width="400" height="6" fill="#ffc20e"/>
+              <text x="460" y="194" textLength="340" lengthAdjust="spacingAndGlyphs" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800" font-size="44" fill="#0b0b0c">MOTO <tspan fill="#e3141b">EN RUTA</tspan> SPAIN</text>
+              <text x="630" y="236" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="700" font-size="26" fill="#5e5e66" letter-spacing="2">640 863 998</text>
+            </g>
+          </g>
+          <rect x="430" y="98" width="400" height="232" rx="4" fill="none" stroke="#c9ccd1" stroke-width="6"/>
+
+          <!-- Cabina -->
+          <path d="M830 330 L830 150 L905 150 Q926 150 936 176 L960 250 L966 330 Z" fill="#f2f2f4" stroke="#c9ccd1" stroke-width="4"/>
+          <path d="M846 166 L900 166 Q912 166 918 182 L938 240 L846 240 Z" fill="#1d2a36"/>
+          <path d="M858 172 L880 172 L862 230 L852 230 Z" fill="#fff" opacity=".12"/>
+          <rect x="832" y="282" width="132" height="10" fill="#e3141b"/>
+          <rect x="832" y="294" width="132" height="5" fill="#ffc20e"/>
+          <line x1="884" y1="246" x2="884" y2="326" stroke="#c9ccd1" stroke-width="2"/>
+          <rect x="952" y="300" width="14" height="10" rx="2" fill="#fff6d5"/>
+          <rect x="934" y="320" width="40" height="14" rx="3" fill="#2a2a2e"/>
+          </g>
+
+          <text id="cg-final" x="500" y="250" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800" font-size="64" fill="#fff" opacity="0">¡EN <tspan fill="#ffc20e">RUTA</tspan>!</text>
+          <text id="cg-final-2" x="500" y="292" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="600" font-size="24" fill="#c8c8cc" opacity="0">Tu moto viaja a cubierto hasta su destino</text>
+        </svg>
+        <ol class="carga-pasos">
+          <li><b>1</b>Llegamos a por tu moto</li>
+          <li><b>2</b>Plataforma elevadora, sin rampas</li>
+          <li><b>3</b>Dentro, bien anclada</li>
+          <li><b>4</b>Puerta cerrada y en ruta</li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -579,6 +715,103 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
     var w = window.open(url, "_blank", "noopener");
     if(!w){ location.href = url; }
   });
+})();
+
+/* Animación de carga: el avance depende de cuánto se ha bajado por la sección */
+(function(){
+  var sec = document.getElementById("carga");
+  if(!sec || !sec.querySelector("svg")) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var moto = $("cg-moto"), plat = $("cg-plataforma"), brazo = $("cg-brazo"), lateral = $("cg-lateral"),
+      humo = $("cg-humo"), vehiculo = $("cg-vehiculo"), cono = $("cg-cono"),
+      final1 = $("cg-final"), final2 = $("cg-final-2");
+  // Avance del camión: parado hasta .89 y luego acelera hasta salir por la derecha
+  function avance(p){ var t = (p - .89) / .1; t = t < 0 ? 0 : t > 1 ? 1 : t; return 1150 * Math.pow(t, 2.2); }
+  // Bocanadas de humo: cada una nace en un momento y se queda en la carretera mientras se deshace
+  var bocanadas = [];
+  for(var i = 0; i < 18; i++){
+    var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("opacity", 0); humo.appendChild(c);
+    bocanadas.push({ el: c, nace: .855 + i * .0045, desvio: (i % 3 - 1) * 4 });
+  }
+  var ruedasMoto = sec.querySelectorAll(".cg-rueda-moto"), ruedasCamion = sec.querySelectorAll(".cg-rueda-camion");
+  var cinchas = sec.querySelectorAll(".cg-cincha"), pasos = sec.querySelectorAll(".carga-pasos li");
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  cinchas.forEach(function(c){ var l = c.getTotalLength(); c.style.strokeDasharray = l; c.dataset.l = l; });
+
+  function tramo(p, a, b){ var t = (p - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  function girar(grupos, ang, cy){
+    grupos.forEach(function(g){ g.querySelector(".cg-radios").setAttribute("transform", "rotate(" + ang + " " + g.dataset.cx + " " + cy + ")"); });
+  }
+
+  function pintar(p){
+    // 1. La moto llega rodando hasta la plataforma
+    var x = -200 + 472 * tramo(p, .02, .28);
+    // 2. La plataforma sube
+    var sube = tramo(p, .30, .46), ty = -60 * sube;
+    // 3. La moto entra en la caja
+    x += 276 * tramo(p, .48, .66);
+    var y = 378 + ty;
+    moto.setAttribute("transform", "translate(" + x + " " + y + ") scale(1.3)");
+    girar(ruedasMoto, (x + 200) / (22 * 1.3) * 57.3, -22);
+    // Cinchas
+    var c = tramo(p, .66, .74);
+    cinchas.forEach(function(el){ el.style.strokeDashoffset = el.dataset.l * (1 - c); el.style.opacity = c > 0 ? 1 : 0; });
+    // 4. La plataforma se pliega y el lateral se cierra
+    var pliega = 90 * tramo(p, .72, .82);
+    plat.setAttribute("transform", "translate(0 " + ty + ") rotate(" + pliega + " 430 378)");
+    brazo.setAttribute("y2", 381 + ty);
+    brazo.style.opacity = 1 - tramo(p, .74, .8);
+    var cierra = tramo(p, .78, .86);
+    lateral.setAttribute("transform", "translate(0 " + (-232 * (1 - cierra)) + ")");
+    cono.style.opacity = 1 - cierra;
+    // 5. Arranca echando humo y se va por la derecha
+    var dx = avance(p);
+    var motor = p > .86 && p < .99;
+    vehiculo.setAttribute("transform", "translate(" + dx + " " + (motor ? Math.sin(p * 900) * 1.2 : 0) + ")");
+    girar(ruedasCamion, dx / 28 * 57.3, 352);
+    bocanadas.forEach(function(b){
+      var edad = (p - b.nace) / .06;
+      if(edad <= 0 || edad >= 1 || avance(b.nace) > 620){ b.el.setAttribute("opacity", 0); return; }
+      b.el.setAttribute("cx", 402 + avance(b.nace) - edad * 55);
+      b.el.setAttribute("cy", 343 - edad * 34 + b.desvio);
+      b.el.setAttribute("r", 5 + edad * 17);
+      b.el.setAttribute("opacity", .6 * (1 - edad));
+    });
+    var fin = tramo(p, .95, 1);
+    final1.setAttribute("opacity", fin); final2.setAttribute("opacity", fin);
+    // Pasos de abajo
+    var activo = p < .29 ? 0 : p < .47 ? 1 : p < .8 ? 2 : 3;
+    pasos.forEach(function(li, i){ li.classList.toggle("activo", i === activo); li.classList.toggle("hecho", i < activo); });
+  }
+
+  // En pantallas estrechas se recorta el dibujo para que el camión se vea más grande
+  var svg = sec.querySelector("svg");
+  function encuadre(){
+    var estrecha = window.innerWidth < 760;
+    svg.setAttribute("viewBox", estrecha ? "200 80 780 350" : "0 0 1000 430");
+    final1.setAttribute("x", estrecha ? 590 : 500); final2.setAttribute("x", estrecha ? 590 : 500);
+    final2.setAttribute("font-size", estrecha ? 30 : 24);
+  }
+  encuadre();
+
+  if(reducido){ pintar(1); window.addEventListener("resize", encuadre); return; }
+
+  var pendiente = false;
+  function actualizar(){
+    pendiente = false;
+    encuadre();
+    var r = sec.getBoundingClientRect(), stage = sec.querySelector(".carga-stage").offsetHeight;
+    var recorrido = r.height - stage;
+    if(recorrido <= 0){ pintar(1); return; }
+    var p = -r.top / recorrido;
+    pintar(p < 0 ? 0 : p > 1 ? 1 : p);
+  }
+  function alScroll(){ if(!pendiente){ pendiente = true; requestAnimationFrame(actualizar); } }
+  window.addEventListener("scroll", alScroll, {passive:true});
+  window.addEventListener("resize", alScroll);
+  actualizar();
 })();
 </script>
 </body>
