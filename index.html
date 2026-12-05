@@ -200,6 +200,8 @@ textarea{min-height:96px;resize:vertical}
 .acciones{display:flex;align-items:center;gap:14px}
 .btn-guias{font-family:var(--display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:var(--linea);border:2px solid var(--linea);border-radius:6px;padding:5px 12px;white-space:nowrap}
 .btn-guias:hover{background:var(--linea);color:var(--asfalto)}
+/* En ordenador Guías ya está en el menú: el botón solo se ve en móvil */
+@media (min-width:861px){.btn-guias{display:none}}
 @media (max-width:420px){.btn-guias{font-size:.95rem;padding:4px 9px}.acciones{gap:10px}.tel{font-size:1rem}}
 .guias-band{background:var(--asfalto);color:#fff}
 .guias-band .kicker{color:var(--linea)}
@@ -215,6 +217,23 @@ textarea{min-height:96px;resize:vertical}
 .todas{display:inline-block;margin-top:18px;color:#fff;font-weight:600}
 @media (max-width:700px){.guia-dest{grid-template-columns:1fr}.guia-dest .precio{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding:16px 0 0}}
 @media (prefers-reduced-motion:reduce){.guia-dest{transition:none}}
+
+/* Opiniones de Google */
+.opiniones-band{background:#fff;border-bottom:1px solid var(--borde)}
+.opi-cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.opi-cabecera .intro{margin-bottom:0}
+.nota-google{display:flex;align-items:center;gap:16px;background:var(--papel);border:1px solid var(--borde);border-left:5px solid var(--linea);border-radius:8px;padding:14px 20px}
+.nota-google strong{font-family:var(--display);font-size:3rem;line-height:1;color:var(--asfalto);font-variant-numeric:tabular-nums}
+.nota-google small{display:block;color:var(--gris);font-size:.95rem}
+.estrellas{color:#f2a900;letter-spacing:.08em;font-size:1.25rem;line-height:1}
+.opiniones{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.opinion{margin:0;background:var(--papel);border:1px solid var(--borde);border-top:4px solid var(--rojo);border-radius:8px;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.opinion blockquote{margin:0;font-size:1.02rem;color:var(--tinta)}
+.opinion figcaption{margin-top:auto;font-weight:700;font-size:1rem}
+.opinion figcaption small{display:block;font-weight:400;color:var(--gris);font-size:.9rem}
+.opi-pie{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn-oscuro{background:var(--asfalto);color:#fff}
+@media (max-width:760px){.opiniones{grid-template-columns:1fr}}
 
 footer{background:var(--asfalto);color:#9a9aa0;font-size:.95rem;padding:34px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
@@ -243,6 +262,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
       <li><a href="#como-funciona">Cómo funciona</a></li>
       <li><a href="#fotos">Fotos</a></li>
       <li><a href="#colaboradores">Colaboradores</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
       <li><a href="#cobertura">Cobertura</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
       <li><a href="guias/">Guías</a></li>
@@ -378,6 +398,51 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <figure><img src="colaboradores-1.webp" alt="Kawasaki verde sobre la plataforma elevadora del camión de Moto en Ruta, frente al taller Hospitality Motobox" loading="lazy" width="600" height="800"><figcaption>Recogida en Hospitality Motobox<small>Kawasaki Ninja cargada en la plataforma elevadora a la puerta del taller.</small></figcaption></figure>
         <figure><img src="colaboradores-2.webp" alt="Dos motos eléctricas nuevas delante de la tienda Octopus Movilidad" loading="lazy" width="600" height="800"><figcaption>Entrega en Octopus Movilidad<small>Motos eléctricas nuevas, recogidas en la puerta del concesionario y enviadas al cliente directamente, para que empiece a disfrutarlas.</small></figcaption></figure>
         <figure><img src="colaboradores-3.webp" alt="BMW R nineT sobre la plataforma de carga del camión, con el interior iluminado detrás" loading="lazy" width="600" height="800"><figcaption>Lista para subir al camión<small>BMW R nineT sobre la plataforma, antes de anclarla dentro.</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones" class="opiniones-band">
+    <div class="wrap">
+      <div class="opi-cabecera">
+        <div>
+          <p class="kicker">Opiniones</p>
+          <h2>Lo que dicen nuestros clientes</h2>
+          <p class="intro">Opiniones reales de clientes en nuestra ficha de Google.</p>
+        </div>
+        <div class="nota-google">
+          <strong>5,0</strong>
+          <div>
+            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+            <small>7 opiniones en Google</small>
+          </div>
+        </div>
+      </div>
+      <div class="opiniones">
+        <figure class="opinion">
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>«Experiencia de 10. ¡Totalmente recomendable! Recogieron mi moto en Barcelona un viernes y el lunes ya la tenía en Madrid, en perfectas condiciones. Desde el primer momento, el trato fue excelente: muy profesionales, cercanos, cordiales y, sobre todo, muy comunicativos durante todo el proceso, manteniéndome informado en todo momento. Da gusto encontrar empresas que trabajan así y transmiten tanta confianza.»</blockquote>
+          <figcaption>Carlos C.<small>Opinión en Google · Barcelona → Madrid</small></figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>«¡Totalmente recomendable! Julio se ha encargado de transportar mi moto desde Madrid a Barcelona y después de vuelta a Madrid, y la experiencia ha sido de diez. Un trato súper cercano, muy amable, puntual y, sobre todo, muy profesional. Da mucha tranquilidad dejar tu moto en manos de alguien así.»</blockquote>
+          <figcaption>Álvaro P.<small>Opinión en Google · Madrid ⇄ Barcelona</small></figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>«Muy buena experiencia con el transporte de mi moto. Desde el primer momento el trato fue cercano y profesional. La comunicación fue perfecta, cumplieron con lo acordado y la moto llegó en perfectas condiciones. Se nota que trabajan con cuidado y responsabilidad. Sin duda, volvería a confiar en ellos.»</blockquote>
+          <figcaption>Ceci<small>Opinión en Google</small></figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>«Grandes profesionales en el transporte de motocicletas, atentos, amables y muy cuidadosos en su trabajo. Recomiendo sus servicios a quien busque profesionalidad, seriedad y que mimen el transporte de nuestras motocicletas.»</blockquote>
+          <figcaption>Carlos F.<small>Opinión en Google</small></figcaption>
+        </figure>
+      </div>
+      <div class="opi-pie">
+        <a class="btn btn-oscuro" href="https://maps.google.com/?cid=5151102602819399043" target="_blank" rel="noopener">Ver todas en Google</a>
+        <a class="btn btn-amarillo" href="https://maps.google.com/?cid=5151102602819399043" target="_blank" rel="noopener">Déjanos tu opinión</a>
       </div>
     </div>
   </section>
